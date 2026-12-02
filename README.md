@@ -1,5 +1,14 @@
 # ZFT Raised Hands
 
+## Current V14 status
+
+**Initially ready for V14 testing — 14.0.0-dev.1.** The owner reported that the module is working in the V14 lab on December 2, 2026. The initial build passed all 21 local regression tests and is committed on `develop-v14`.
+
+- V14 source checkpoint: [e412b9a](https://github.com/LuvacZantor/zft-raised-hands/commit/e412b9ac535159b827cdbd2654b1574def91ae2a).
+- Evidence: [owner smoke-test checkpoint](docs/validation/2026-12-02-owner-smoke-test.md). This is initial owner-reported readiness; comprehensive GM/player, multi-GM and optional Party HUD acceptance has not been recorded.
+- Development continues on `develop-v14`. `main` retains the V13 implementation; no stable V14 release or release tag has been published.
+
+
 ## Development standards
 
 Zantor's Realms maintains its authoritative Foundry module development, validation, compatibility, and release policies in a centrally managed, private ZFT standards repository. New feature development is **Foundry V14-first**; the existing version numbers, supported environments, and release history documented here remain unchanged. This documentation notice does not imply V14 compatibility for a previously V13-only build.
@@ -9,13 +18,13 @@ ZFT Raised Hands is a system-agnostic Foundry VTT module that maintains an autho
 
 ## Version
 
-14.0.0-dev.1 (V14 test build, locally validated; live acceptance pending)
+14.0.0-dev.1 (initial V14 test build; local checks passed and owner smoke test successful)
 
 ## Foundry compatibility
 
-- Target: Foundry VTT 14.371; V14 only, live acceptance NOT TESTED.
+- Target: Foundry VTT 14.371; V14 only. Initial owner-reported smoke test passed; detailed acceptance cases remain to be recorded.
 - System agnostic; migration lab uses D&D5e 6.1.1 and Node 24.22.3.
-- Requires SocketLib 1.1.4 or newer and a V14-compatible ZFT Tools build. The V14 Tools package is being prepared separately; its version and runtime integration remain acceptance prerequisites.
+- Requires SocketLib 1.1.4 or newer and a V14-compatible ZFT Tools build. Exact installed dependency versions were not enumerated in the owner smoke-test report.
 - Optional Party HUD integration is preserved; an installed V14-compatible Party HUD version has not been confirmed.
 - The original V13 1.4.3 implementation is preserved verbatim under `reference/v13-1.4.3/` and remains on GitHub. This package does not target V13.
 
@@ -95,7 +104,7 @@ Copyright © 2026 Zantor's Realms, LLC. All rights reserved.
 - Routes all normal requests to the same elected GM used by the unchanged Party HUD bridge. Handles no-GM and failed requests without losing persistent queue state.
 - Refreshes sidebar popouts and user status; scopes player indicators to the native player list.
 - Preserves queue.mjs, party-hud.mjs, stylesheet, template, bundled sound and original V13 source bytes. No data migration.
-- Includes regression tests and a deterministic complete manual-install ZIP recipe. GitHub, installed servers and worlds were not modified.
+- Includes regression tests and a deterministic complete manual-install ZIP recipe. The initial source checkpoint and owner smoke-test evidence are committed on `develop-v14`; no stable release or production deployment is implied.
 
 ## v1.4.3
 
