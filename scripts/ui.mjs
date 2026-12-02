@@ -116,11 +116,12 @@ export function registerSidebarTab() {
 
   const tabs = Sidebar?.TABS;
   if (!tabs) {
-    console.error(`[ZFT] ❌ v${MODULE_VERSION} | Foundry V13 Sidebar.TABS is unavailable; Raised Hands sidebar registration failed`);
+    console.error(`[ZFT] ❌ v${MODULE_VERSION} | Foundry V14 Sidebar.TABS is unavailable; Raised Hands sidebar registration failed`);
     return false;
   }
 
   const descriptor = {
+    gmOnly: false,
     tooltip: "ZFT_RAISED_HANDS.QueueTitle",
     icon: "fa-solid fa-hand-point-up zft-rh-tab-icon",
   };
@@ -143,7 +144,7 @@ export function registerSidebarTab() {
   for (const key of Object.keys(tabs)) delete tabs[key];
   Object.assign(tabs, ordered);
 
-  console.log(`[ZFT] ✅ v${MODULE_VERSION} | Native V13 Raised Hands sidebar tab registered`);
+  console.log(`[ZFT] ✅ v${MODULE_VERSION} | Native V14 Raised Hands sidebar tab registered`);
   return true;
 }
 
@@ -163,14 +164,22 @@ export function registerTokenControls(controls) {
     active: raised,
     visible: true,
     onChange: async (_event, active) => {
-      await requestSetHandState(Boolean(active));
+      try {
+        await requestSetHandState(Boolean(active));
+      } finally {
+        refreshLocalUi();
+      }
     }
   };
 }
 
 export function refreshLocalUi() {
   try {
-    ui.controls?.render?.({ reset: true });
+    // V14 reset re-prepares cached tool descriptors through collectTools.
+    // Omitting control/tool keeps the current selection per the native API.
+    Promise.resolve(ui.controls?.render?.({ force: true, reset: true })).catch(error => {
+      console.warn(`[ZFT] ⚠️ v${MODULE_VERSION} | Failed to refresh Scene Controls`, error);
+    });
   } catch (error) {
     console.warn(`[ZFT] ⚠️ v${MODULE_VERSION} | Failed to refresh Scene Controls`, error);
   }
@@ -179,15 +188,23 @@ export function refreshLocalUi() {
 
   updateSidebarBadge();
   const tab = ui[SIDEBAR_TAB_NAME];
-  if (tab?.rendered) tab.render();
+  for (const view of new Set([tab, tab?.popout])) {
+    if (view?.rendered) {
+      Promise.resolve(view.render()).catch(error => {
+        console.warn(`[ZFT] ⚠️ v${MODULE_VERSION} | Failed to refresh Raised Hands sidebar`, error);
+      });
+    }
+  }
 }
 
 export function syncPlayerListIndicators() {
-  document.querySelectorAll(".zft-raised-hands-indicator").forEach(icon => icon.remove());
+  const players = ui.players?.element ?? document.getElementById("players");
+  if (!players) return;
+  players.querySelectorAll(".zft-raised-hands-indicator").forEach(icon => icon.remove());
 
   for (const entry of getQueueEntries()) {
     const userId = cssEscape(entry.userId);
-    const row = document.querySelector(`[data-user-id="${userId}"]`);
+    const row = players.querySelector(`[data-user-id="${userId}"]`);
     if (!row) continue;
 
     const nameElement = row.querySelector(".player-name") ?? row;
@@ -196,6 +213,7 @@ export function syncPlayerListIndicators() {
     const icon = document.createElement("span");
     icon.className = "zft-raised-hands-indicator fas fa-hand-paper";
     icon.title = game.i18n.localize("ZFT_RAISED_HANDS.ControlRaise");
+    icon.setAttribute("aria-label", icon.title);
     nameElement.appendChild(icon);
   }
 }

@@ -15,13 +15,35 @@ import {
 let socket = null;
 
 export function initSocket() {
-  socket = socketlib.registerModule(MODULE_ID);
+  if (socket) return true;
+  const registered = globalThis.socketlib?.registerModule(MODULE_ID);
+  if (!registered) return false;
+  socket = registered;
   socket.register("setHandState", setHandStateHandler);
   socket.register("clearNext", clearNextHandler);
   socket.register("clearAll", clearAllHandler);
   socket.register("notifyRaised", notifyRaisedHandler);
 
   console.log(`[ZFT] 🔌 v${MODULE_VERSION} | SocketLib handlers registered`);
+  return true;
+}
+
+// Use the same deterministic authority as the preserved Party HUD bridge.
+// SocketLib executeAsGM runs locally for every GM caller, which can otherwise
+// split read/modify/write chains across multiple connected GM clients.
+function getQueueAuthority() {
+  return Array.from(game.users)
+    .filter(user => user?.isGM && user.active)
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)))[0] ?? null;
+}
+
+function isQueueAuthority() {
+  return game.user?.isGM && getQueueAuthority()?.id === game.user.id;
+}
+
+function getRequester(context) {
+  const userId = context?.socketdata?.userId;
+  return typeof userId === "string" ? game.users.get(userId) : null;
 }
 
 function requireSocket() {
@@ -32,9 +54,11 @@ function requireSocket() {
 }
 
 async function setHandStateHandler(userId, raised, raisedAt = null) {
-  if (!game.user.isGM) return false;
+  if (!isQueueAuthority() || typeof userId !== "string" || typeof raised !== "boolean") return false;
+  const requester = getRequester(this);
+  if (!requester || (!requester.isGM && requester.id !== userId)) return false;
 
-  const result = await setUserRaisedAuthoritative(userId, Boolean(raised), raisedAt);
+  const result = await setUserRaisedAuthoritative(userId, raised, requester.isGM ? raisedAt : null);
   if (result.changed && result.raised) {
     await socket?.executeForAllGMs("notifyRaised", userId);
   }
@@ -43,17 +67,17 @@ async function setHandStateHandler(userId, raised, raisedAt = null) {
 }
 
 async function clearNextHandler() {
-  if (!game.user.isGM) return false;
+  if (!isQueueAuthority() || !getRequester(this)?.isGM) return false;
   return clearNextAuthoritative();
 }
 
 async function clearAllHandler() {
-  if (!game.user.isGM) return false;
+  if (!isQueueAuthority() || !getRequester(this)?.isGM) return false;
   return clearAllAuthoritative();
 }
 
 function notifyRaisedHandler(userId) {
-  if (!game.user.isGM) return;
+  if (!game.user.isGM || !getRequester(this)?.isGM) return;
 
   const user = game.users.get(userId);
   if (!user) return;
@@ -74,44 +98,57 @@ function playRaiseAlert() {
   const volume = Math.max(0, Math.min(1, (Number.isFinite(volumeSetting) ? volumeSetting : 65) / 100));
 
   try {
-    foundry.audio.AudioHelper.play({
+    const playing = foundry.audio.AudioHelper.play({
       src,
       volume,
       autoplay: true,
       loop: false,
       channel: "interface"
     }, false);
-    console.log(`[ZFT] 🔊 v${MODULE_VERSION} | Played raised-hand alert sound`);
+    Promise.resolve(playing).catch(error => {
+      console.error(`[ZFT] ❌ v${MODULE_VERSION} | Failed to play raised-hand alert sound`, error);
+    });
   } catch (error) {
     console.error(`[ZFT] ❌ v${MODULE_VERSION} | Failed to play raised-hand alert sound`, error);
   }
 }
 
-export async function requestSetHandState(raised) {
+async function executeOnAuthority(handler, ...args) {
   if (!requireSocket()) return false;
-  return socket.executeAsGM("setHandState", game.user.id, Boolean(raised), null);
+  const authority = getQueueAuthority();
+  if (!authority) {
+    ui.notifications?.warn(game.i18n.localize("ZFT_RAISED_HANDS.NoGM"));
+    return false;
+  }
+  try {
+    return await socket.executeAsUser(handler, authority.id, ...args);
+  } catch (error) {
+    console.error(`[ZFT] ❌ v${MODULE_VERSION} | Raised Hands request ${handler} failed`, error);
+    ui.notifications?.warn(game.i18n.localize("ZFT_RAISED_HANDS.RequestFailed"));
+    return false;
+  }
+}
+
+export async function requestSetHandState(raised) {
+  return executeOnAuthority("setHandState", game.user.id, Boolean(raised), null);
 }
 
 export async function requestSetUserHandState(userId, raised, raisedAt = null) {
   if (!game.user.isGM || !userId) return false;
-  if (!requireSocket()) return false;
-  return socket.executeAsGM("setHandState", userId, Boolean(raised), raisedAt);
+  return executeOnAuthority("setHandState", userId, Boolean(raised), raisedAt);
 }
 
 export async function requestClearUser(userId) {
   if (!game.user.isGM) return false;
-  if (!requireSocket()) return false;
-  return socket.executeAsGM("setHandState", userId, false, null);
+  return executeOnAuthority("setHandState", userId, false, null);
 }
 
 export async function requestClearNext() {
   if (!game.user.isGM) return false;
-  if (!requireSocket()) return false;
-  return socket.executeAsGM("clearNext");
+  return executeOnAuthority("clearNext");
 }
 
 export async function requestClearAll() {
   if (!game.user.isGM) return false;
-  if (!requireSocket()) return false;
-  return socket.executeAsGM("clearAll");
+  return executeOnAuthority("clearAll");
 }

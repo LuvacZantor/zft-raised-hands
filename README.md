@@ -9,13 +9,17 @@ ZFT Raised Hands is a system-agnostic Foundry VTT module that maintains an autho
 
 ## Version
 
-1.4.3
+14.0.0-dev.1 (V14 test build, locally validated; live acceptance pending)
 
 ## Foundry compatibility
 
-- Foundry VTT V13 Build 351
-- V14 is not supported by this build
-- Requires SocketLib and ZFT Tools (tested with 0.1.0-dev.7; ZFT Tools stable release pending)
+- Target: Foundry VTT 14.371; V14 only, live acceptance NOT TESTED.
+- System agnostic; migration lab uses D&D5e 6.1.1 and Node 24.22.3.
+- Requires SocketLib 1.1.4 or newer and a V14-compatible ZFT Tools build. The V14 Tools package is being prepared separately; its version and runtime integration remain acceptance prerequisites.
+- Optional Party HUD integration is preserved; an installed V14-compatible Party HUD version has not been confirmed.
+- The original V13 1.4.3 implementation is preserved verbatim under `reference/v13-1.4.3/` and remains on GitHub. This package does not target V13.
+
+See [V14 testing and installation](docs/V14-TESTING.md) and [conversion audit](docs/V14-AUDIT.md).
 
 ## Features
 
@@ -81,6 +85,17 @@ Copy the `zft-raised-hands` directory into your Foundry `Data/modules/` director
 ## License
 
 Copyright © 2026 Zantor's Realms, LLC. All rights reserved.
+
+## v14.0.0-dev.1
+
+- V14-only compatibility range with no untested `verified` claim.
+- Retains native ApplicationV2 sidebar, shared toolbar ID/order, H keybinding, persistent queue/schema, yellow UI, avatars, alerts and settings.
+- Uses V14 FilePathField for the audio picker and a synchronous keybinding callback.
+- Validates SocketLib requesters at privileged handlers. Players may change only their own hand; queue-management operations require a GM sender.
+- Routes all normal requests to the same elected GM used by the unchanged Party HUD bridge. Handles no-GM and failed requests without losing persistent queue state.
+- Refreshes sidebar popouts and user status; scopes player indicators to the native player list.
+- Preserves queue.mjs, party-hud.mjs, stylesheet, template, bundled sound and original V13 source bytes. No data migration.
+- Includes regression tests and a deterministic complete manual-install ZIP recipe. GitHub, installed servers and worlds were not modified.
 
 ## v1.4.3
 

@@ -20,5 +20,7 @@
   "ZFT_RAISED_HANDS.Settings.AlertPath.Hint": "Audio file used for the raised-hand alert. Leave the bundled default selected or choose another audio file.",
   "ZFT_RAISED_HANDS.Settings.AlertVolume.Name": "Raised Hand Alert Volume",
   "ZFT_RAISED_HANDS.Settings.AlertVolume.Hint": "Volume of the GM alert sound from 0 to 100.",
-  "ZFT_RAISED_HANDS.ReadOnly": "Read-only view. Raise or lower your own hand from Token Controls."
+  "ZFT_RAISED_HANDS.ReadOnly": "Read-only view. Raise or lower your own hand from ZFT Tools or the configured keyboard shortcut (default: H).",
+  "ZFT_RAISED_HANDS.NoGM": "ZFT Raised Hands: A connected GM is required to update the queue.",
+  "ZFT_RAISED_HANDS.RequestFailed": "ZFT Raised Hands: The queue could not be updated. Check the connection and try again."
 }

@@ -1,5 +1,3 @@
-console.log("[ZFT] 🚀 v1.4.3 | Initializing ZFT Raised Hands");
-
 import {
   MODULE_ID,
   MODULE_VERSION,
@@ -23,6 +21,8 @@ import {
   initializePartyHudIntegration,
   syncPartyHudFromQueue
 } from "./party-hud.mjs";
+
+console.log(`[ZFT] 🚀 v${MODULE_VERSION} | Initializing ZFT Raised Hands`);
 
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, QUEUE_SETTING, {
@@ -52,9 +52,8 @@ Hooks.once("init", () => {
     hint: "ZFT_RAISED_HANDS.Settings.AlertPath.Hint",
     scope: "world",
     config: true,
-    type: String,
+    type: new foundry.data.fields.FilePathField({ categories: ["AUDIO"], blank: true, nullable: false }),
     default: DEFAULT_ALERT_SOUND,
-    filePicker: "audio",
     restricted: true
   });
 
@@ -77,8 +76,8 @@ Hooks.once("init", () => {
     name: "ZFT_RAISED_HANDS.Keybinding",
     hint: "ZFT_RAISED_HANDS.KeybindingHint",
     editable: [{ key: "KeyH", modifiers: [] }],
-    onDown: async () => {
-      await requestSetHandState(!isUserRaised(game.user.id));
+    onDown: () => {
+      void requestSetHandState(!isUserRaised(game.user.id)).finally(refreshLocalUi);
       return true;
     },
     reservedModifiers: []
@@ -92,18 +91,16 @@ Hooks.once("setup", registerSidebarTab);
 Hooks.once("socketlib.ready", initSocket);
 
 Hooks.once("ready", async () => {
+  initSocket();
   initializeSidebarUi();
   await initializePartyHudIntegration();
   refreshLocalUi();
   console.log(`[ZFT] ✅ v${MODULE_VERSION} | ZFT Raised Hands ready`);
 });
 
-// Preserve the v1.4.2 Party HUD bridge and original raise/lower action.
-// Only relocate its canvas shortcut from Token Controls into ZFT Tools.
+// Retain the shared tool ID, permissions, order, and original toggle adapter.
 Hooks.on("zft-tools.collectTools", tools => {
   if (!game.user) return;
-  // Reuse the existing V13 toggle registration so its state and socket
-  // callback remain identical to the original Raised Hands implementation.
   const proxy = { tokens: { tools: {} } };
   registerTokenControls(proxy);
   const raisedHand = proxy.tokens.tools["zft-raised-hand"];
@@ -117,3 +114,5 @@ Hooks.on("zft-tools.collectTools", tools => {
 });
 Hooks.on("renderPlayers", syncPlayerListIndicators);
 Hooks.on("renderSidebar", updateSidebarBadge);
+Hooks.on("userConnected", refreshLocalUi);
+Hooks.on("updateUser", refreshLocalUi);

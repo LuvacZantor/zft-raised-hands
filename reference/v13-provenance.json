@@ -1,0 +1,78 @@
+{
+  "repository": "LuvacZantor/zft-raised-hands",
+  "branches": [
+    "main",
+    "develop-v14"
+  ],
+  "commit": "84e83e465de8c5b89c096bd1ae7d1c42941021cd",
+  "last_source_commit": "528040f7502bd0d242d40830b79f7a0be89ace22",
+  "version": "1.4.3",
+  "verification": "Every original file checked against Git blob identity; SHA-256 baseline computed for preservation",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size_bytes": 320,
+      "sha256": "6a79fdcc0593e0fc0fcdeb2881275823809e716b181c22d430bb8a355961ef03"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 6483,
+      "sha256": "3681cc44f38cb0692ccdb8a9b063fc622f6c6c1f7b4a45eff0168f07d5237548"
+    },
+    {
+      "path": "assets/sounds/raised-hand.wav",
+      "size_bytes": 63548,
+      "sha256": "9328dada6b1d65b7977ccc030d753bc13fc8a7c5ab7d65386d0eaf48d9eaff54"
+    },
+    {
+      "path": "lang/en.json",
+      "size_bytes": 1479,
+      "sha256": "b3240eaf7608296a2e62d538806f9553fbac3df3a0cb4c63217cc5e854e66c42"
+    },
+    {
+      "path": "module.json",
+      "size_bytes": 964,
+      "sha256": "a8739ba6cde4c3b57a3ac139ea1c295af8052eb3dd247e196a5dcb58825ef948"
+    },
+    {
+      "path": "scripts/constants.mjs",
+      "size_bytes": 483,
+      "sha256": "f1cf35010e3a75e3fb8291d8841b9e61b9d8520bf2673446f898f1e10352fb76"
+    },
+    {
+      "path": "scripts/party-hud.mjs",
+      "size_bytes": 8071,
+      "sha256": "9e7b14c017b5e07b1688c465260ecb2d7b92fc85f40e319d75db1a59b69fe7e1"
+    },
+    {
+      "path": "scripts/queue.mjs",
+      "size_bytes": 3469,
+      "sha256": "6a8efabbe84bf8998e5b1815e372180b3fff8f879d122d1bda858af14db0543d"
+    },
+    {
+      "path": "scripts/socket.mjs",
+      "size_bytes": 3438,
+      "sha256": "1fda8c56f39572f317e94b63fdafaea9cde32ba0d5e77d0326a3a457fa0d6740"
+    },
+    {
+      "path": "scripts/ui.mjs",
+      "size_bytes": 8170,
+      "sha256": "f4ad5c640a9b43aa48e94f932ebee0829ed57ca1695a819584ebb6cc7fbcc340"
+    },
+    {
+      "path": "scripts/zft-raised-hands.mjs",
+      "size_bytes": 3316,
+      "sha256": "3f8147cfdf803e4919ec3673a165c13350033fa1e507d8cb14cdf30fbe945783"
+    },
+    {
+      "path": "styles/zft-raised-hands.css",
+      "size_bytes": 5069,
+      "sha256": "de0c3c6f6094ec57a4ed25ca553c13cdf7f68e34f1c75fef125174f11297ab28"
+    },
+    {
+      "path": "templates/sidebar.hbs",
+      "size_bytes": 1971,
+      "sha256": "dc113e6c523eae085f9eb5dbcc2b0d7dcba9f47e4f4227f4d93c430b9ee9c2e1"
+    }
+  ]
+}

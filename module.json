@@ -7,11 +7,10 @@
       "name": "Zantor's Realms"
     }
   ],
-  "version": "1.4.3",
+  "version": "14.0.0-dev.1",
   "compatibility": {
-    "minimum": "13",
-    "verified": "13.351",
-    "maximum": "13"
+    "minimum": "14.371",
+    "maximum": "14"
   },
   "esmodules": [
     "scripts/zft-raised-hands.mjs"
@@ -32,6 +31,7 @@
       {
         "id": "socketlib",
         "type": "module",
+        "compatibility": { "minimum": "1.1.4" },
         "manifest": "https://github.com/farling42/foundryvtt-socketlib/releases/latest/download/module.json"
       },
       {
