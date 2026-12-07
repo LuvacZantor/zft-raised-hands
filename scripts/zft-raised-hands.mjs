@@ -10,6 +10,8 @@ import {
 import { isUserRaised } from "./queue.mjs";
 import { initSocket, requestSetHandState } from "./socket.mjs";
 import {
+  registerDisplayLocation,
+  registerChatPlacement,
   registerSidebarTab,
   registerTokenControls,
   refreshLocalUi,
@@ -83,7 +85,9 @@ Hooks.once("init", () => {
     reservedModifiers: []
   });
 
+  registerDisplayLocation();
   registerSidebarTab();
+  registerChatPlacement();
   console.log(`[ZFT] ⚙️ v${MODULE_VERSION} | Settings, keybinding, and sidebar tab registered`);
 });
 

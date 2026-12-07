@@ -1,0 +1,47 @@
+{
+  "evidence": "local native-API/DOM fixtures",
+  "helperCopiesIdentical": true,
+  "stylesIdentical": true,
+  "results": [
+    {
+      "placement": "sidebar/sidebar",
+      "result": "PASS",
+      "embeddedViews": 0
+    },
+    {
+      "placement": "sidebar/chat",
+      "result": "PASS",
+      "embeddedViews": 1
+    },
+    {
+      "placement": "chat/sidebar",
+      "result": "PASS",
+      "embeddedViews": 1
+    },
+    {
+      "placement": "chat/chat",
+      "result": "PASS",
+      "embeddedViews": 2
+    }
+  ],
+  "combat_log": {
+    "version": "14.0.0-dev.5",
+    "sha256": "626ab46a7a7a9b1923452d5ead2cd979888e87dbd593cafcb4260c1b8d972b04",
+    "tests_source": 92,
+    "tests_extracted": 92
+  },
+  "raised_hands": {
+    "version": "14.0.0-dev.3",
+    "sha256": "dc213c9b9ac01001f3aaf9d4d3d49dba662ca33e439117ddfa13a74b750d4d6a",
+    "tests_source": 31,
+    "tests_extracted": 31,
+    "deterministic": true
+  },
+  "stylesheet_import_paths": "PASS",
+  "tablist_native_nav_isolation": "PASS in DOM fixture",
+  "layout": "full-width equal-column grid specified; actual Foundry layout pending",
+  "live_acceptance": "NOT TESTED",
+  "browser_layout_attempt": "local data-URL fixture blocked by protocol policy; no bypass attempted",
+  "github_writes": false,
+  "world_mutations": false
+}

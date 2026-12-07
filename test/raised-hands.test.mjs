@@ -222,6 +222,12 @@ test("H keybinding consumes event synchronously; namespace and settings persist"
   assert.deepEqual(settingConfigs.get("queue").default, { entries: [] });
   assert.equal(settingConfigs.get("queue").restricted, true);
   assert.equal(settingConfigs.get("alertSoundVolume").default, 65);
+  const placement = settingConfigs.get("displayLocation");
+  assert.equal(placement.scope, "client");
+  assert.equal(placement.default, "sidebar");
+  assert.equal(placement.requiresReload, true);
+  assert.deepEqual(Object.keys(placement.choices), ["sidebar", "chat"]);
+  assert.notEqual(placement.restricted, true);
   assert.deepEqual(settingConfigs.get("alertSoundPath").type.options.categories, ["AUDIO"]);
   assert.equal(keybinding.onDown(), true);
   await new Promise(resolve => setImmediate(resolve));
@@ -230,8 +236,36 @@ test("H keybinding consumes event synchronously; namespace and settings persist"
   assert.equal(collected["zft-raised-hand"].gmOnly, false);
   assert.equal(collected["zft-raised-hand"].order, 30);
 });
-test("Party HUD bridge and queue implementation remain byte-identical to V13", async () => {
-  for (const path of ["scripts/party-hud.mjs", "scripts/queue.mjs", "styles/zft-raised-hands.css", "templates/sidebar.hbs", "assets/sounds/raised-hand.wav"]) {
+test("Party HUD, queue, template and original stylesheet body remain preserved", async () => {
+  const css = await readFile(new URL("../styles/zft-raised-hands.css", import.meta.url), "utf8");
+  const originalCss = await readFile(new URL("../reference/v13-1.4.3/styles/zft-raised-hands.css", import.meta.url), "utf8");
+  assert.equal(css.replace('@import url("./chat-tabs.css");\n\n', ""), originalCss);
+  for (const path of ["scripts/party-hud.mjs", "scripts/queue.mjs", "templates/sidebar.hbs", "assets/sounds/raised-hand.wav"]) {
     assert.deepEqual(await readFile(new URL(`../${path}`, import.meta.url)), await readFile(new URL(`../reference/v13-1.4.3/${path}`, import.meta.url)), path);
   }
+});
+
+test("Within Chat omits the standalone tab and reuses the queue, GM actions and player projection", async t => {
+  const get = game.settings.get;
+  game.settings.get = (id, key) => key === "displayLocation" ? "chat" : get(id, key);
+  CONFIG.ui = {};
+  Sidebar.TABS = { chat: { icon: "chat" }, actors: {} };
+  assert.equal(view.registerSidebarTab(), false);
+  assert.equal(Sidebar.TABS[view.SIDEBAR_TAB_NAME], undefined);
+  assert.equal(CONFIG.ui[view.SIDEBAR_TAB_NAME], undefined);
+  const host = view.registerChatPlacement(), provider = host.providers.get("hands");
+  t.after(() => { delete globalThis[Symbol.for("zft.chat-tabs.v1")]; });
+  state.entries = [{ userId: player2.id, raisedAt: 1 }, { userId: player.id, raisedAt: 2 }];
+  assert.equal(provider.count(), 2);
+  const embedded = provider.create({});
+  assert(embedded instanceof view.RaisedHandsSidebarTab);
+  assert.equal(view.ChatRaisedHandsPanel.DEFAULT_OPTIONS.actions, undefined);
+  assert.equal(view.ChatRaisedHandsPanel.PARTS, view.RaisedHandsSidebarTab.PARTS);
+  const gmContext = await embedded._prepareContext({});
+  assert.equal(gmContext.isGM, true); assert.equal(gmContext.count, 2);
+  game.user = player;
+  const playerContext = await embedded._prepareContext({});
+  assert.equal(playerContext.isGM, false);
+  assert.deepEqual(playerContext.entries.map(e => e.userId), [player2.id, player.id]);
+  assert.equal(writes, 0);
 });

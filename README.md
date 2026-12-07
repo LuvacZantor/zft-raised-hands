@@ -1,6 +1,14 @@
 # ZFT Raised Hands
 
-## Current V14 status
+Development checkpoint: `develop-v14`, candidate `14.0.0-dev.3`. Start with [the December 7 checkpoint](docs/validation/checkpoint-2026-12-07.md) for source provenance, evidence and remaining live checks. Earlier build-time GitHub statements below describe the saved artifact before this checkpoint.
+
+Current local candidate: 14.0.0-dev.3, Foundry 14.371. Adds independent client Display Location (Sidebar Tab or Within Chat; default Sidebar Tab, reload required). This normal client setting can be managed by the owner with BBMM. The current package is locally validated; live placement acceptance is pending.
+
+Within Chat adds Raised Hands beside Chat and, when enabled there, Combat Log. Queue-count badges appear on the Raised Hands tab and main Chat icon while preserving native unread indication. The embedded view keeps the original queue, avatars, elapsed time, GM management and read-only player view. Existing toolbar/H controls, alerts, SocketLib permissions and Party HUD bridge are retained. Neither module requires the other; the paired updates share one optional Chat host.
+
+Install the complete zft-raised-hands-v14.0.0-dev.3.zip and paired Combat Log dev.5 ZIP, restart only V14 and reload clients. Set Display Location independently under each module. Original world queue/settings are not migrated or reset. See [development handoff](docs/DEVELOPMENT-HANDOFF.md).
+
+## Previous V14 acceptance: dev.1
 
 **Initially ready for V14 testing — 14.0.0-dev.1.** The owner reported that the module is working in the V14 lab on December 2, 2026. The initial build passed all 21 local regression tests and is committed on `develop-v14`.
 
@@ -18,7 +26,7 @@ ZFT Raised Hands is a system-agnostic Foundry VTT module that maintains an autho
 
 ## Version
 
-14.0.0-dev.1 (initial V14 test build; local checks passed and owner smoke test successful)
+14.0.0-dev.3 (local tab-row layout correction; dev.1 owner smoke-test history retained below)
 
 ## Foundry compatibility
 
@@ -152,3 +160,16 @@ Copyright © 2026 Zantor's Realms, LLC. All rights reserved.
 - Replaced the simulated sidebar overlay with a native Foundry V13 sidebar tab.
 - Raised Hands now swaps normally with Chat, Actors, Scenes, and other sidebar tabs.
 - Yellow hand tab is positioned immediately after Chat and shows a badge only when hands are raised.
+
+## v14.0.0-dev.2
+
+- Independent client Display Location, default Sidebar Tab, optional Within Chat and reload required.
+- Shared Chat row, lazy embedded queue, count badges on the inner Raised Hands tab and main Chat icon. Native unread indicator is preserved.
+- Same queue, permission checks, alerts, keybinding and integrations. Original reference files and unchanged persistence/socket/Party HUD source preserved.
+- No GitHub writes, release, deployment or world mutation by the build. Live acceptance for the new placement remains pending.
+
+## Current tab-row layout correction
+
+The switcher is an owned div with role tablist, avoiding native Chat nav selectors. An explicit full-width grid places Chat, Combat Log and Raised Hands in one horizontal row with equal-width cells. Native message rows and input stay below. Shared styles are imported through the established module stylesheet path, so a newly added manifest stylesheet entry is not needed to load them. Each original stylesheet body is preserved.
+
+Install this complete package together with Combat Log 14.0.0-dev.5, then reload browser clients. Keep existing Display Location choices. Candidate layout remains pending live acceptance; local fixtures do not compute browser layout.

@@ -1,0 +1,340 @@
+{
+  "module_id": "zft-raised-hands",
+  "version": "14.0.0-dev.3",
+  "channel": "manual-extraction",
+  "repository": "LuvacZantor/zft-raised-hands",
+  "base_branch": "develop-v14",
+  "base_commit": "b2c05051e95be7d2af6a901a23b1c20efe17ee77",
+  "source_state": "local dev.2 placement candidate; not reproducible from remote base commit alone",
+  "target": {
+    "foundry": "14.371",
+    "system": "dnd5e 6.1.1 (system agnostic)",
+    "socketlib": "1.1.4",
+    "zft_tools": "V14-compatible build"
+  },
+  "archive": "zft-raised-hands-v14.0.0-dev.3.zip",
+  "archive_sha256": "dc213c9b9ac01001f3aaf9d4d3d49dba662ca33e439117ddfa13a74b750d4d6a",
+  "size_bytes": 209610,
+  "file_count": 50,
+  "js_syntax_checks": 16,
+  "json_checks": 7,
+  "relative_import_checks": 36,
+  "protected_reference_files": 13,
+  "tests": {
+    "result": "PASS",
+    "environment": "v24.22.3",
+    "output": "TAP version 13\n# Subtest: either view runs alone; registering both in reverse order yields one ordered navigation\nok 1 - either view runs alone; registering both in reverse order yields one ordered navigation\n  ---\n  duration_ms: 6.132543\n  type: 'test'\n  ...\n# Subtest: three tabs keep separate lazy child views and retain ordinary chat nodes\nok 2 - three tabs keep separate lazy child views and retain ordinary chat nodes\n  ---\n  duration_ms: 9.822265\n  type: 'test'\n  ...\n# Subtest: hand count updates the inner tab and Chat icon without changing its native unread pip\nok 3 - hand count updates the inner tab and Chat icon without changing its native unread pip\n  ---\n  duration_ms: 2.204215\n  type: 'test'\n  ...\n# Subtest: hand badges update while hidden, without creating panels or rerendering a hidden queue\nok 4 - hand badges update while hidden, without creating panels or rerendering a hidden queue\n  ---\n  duration_ms: 6.973871\n  type: 'test'\n  ...\n# Subtest: visible queue refreshes coalesce, and leaving chat defers its pending work\nok 5 - visible queue refreshes coalesce, and leaving chat defers its pending work\n  ---\n  duration_ms: 2.407541\n  type: 'test'\n  ...\n# Subtest: keyboard navigation includes all visible views and permission revocation preserves Raised Hands\nok 6 - keyboard navigation includes all visible views and permission revocation preserves Raised Hands\n  ---\n  duration_ms: 2.644033\n  type: 'test'\n  ...\n# Subtest: dock, popout and foreign-document Chat keep independent views and current badges\nok 7 - dock, popout and foreign-document Chat keep independent views and current badges\n  ---\n  duration_ms: 1.578363\n  type: 'test'\n  ...\n# Subtest: independent helper copies elect one client host and register chat lifecycle hooks once\nok 8 - independent helper copies elect one client host and register chat lifecycle hooks once\n  ---\n  duration_ms: 7.591539\n  type: 'test'\n  ...\n# Subtest: a delayed failure in one view does not close a different selected view\nok 9 - a delayed failure in one view does not close a different selected view\n  ---\n  duration_ms: 2.450987\n  type: 'test'\n  ...\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player B (player-b)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player B (player-b)\n# [ZFT] \ud83e\uddf9 v14.0.0-dev.3 | Cleared next raised hand (player-b)\n# [ZFT] \ud83e\uddf9 v14.0.0-dev.3 | Cleared all raised hands\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Rejected authoritative queue mutation from non-GM client\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Cannot update raised hand; user missing was not found\n# [ZFT] \ud83d\udd0c v14.0.0-dev.3 | SocketLib handlers registered\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Lowered hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player B (player-b)\n# [ZFT] \ud83e\uddf9 v14.0.0-dev.3 | Cleared next raised hand (player-b)\n# [ZFT] \u2705 v14.0.0-dev.3 | Native V14 Raised Hands sidebar tab registered\n# [ZFT] \u2705 v14.0.0-dev.3 | Native V14 Raised Hands sidebar tab registered\n# [ZFT] \ud83e\udd1d v14.0.0-dev.3 | Party HUD integration enabled (Party HUD test)\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Party HUD integration skipped Actor actor-a; multiple non-GM users share the same assigned character\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Party HUD integration skipped Actor actor-a; multiple non-GM users share the same assigned character\n# [ZFT] \ud83d\ude80 v14.0.0-dev.3 | Initializing ZFT Raised Hands\n# [ZFT] \u2705 v14.0.0-dev.3 | Native V14 Raised Hands sidebar tab registered\n# [ZFT] \u2699\ufe0f v14.0.0-dev.3 | Settings, keybinding, and sidebar tab registered\n# Subtest: legacy queue timestamps, order and offline entries remain readable without writes\nok 10 - legacy queue timestamps, order and offline entries remain readable without writes\n  ---\n  duration_ms: 3.515402\n  type: 'test'\n  ...\n# Subtest: concurrent raises serialize without lost users and duplicate raises retain timestamps\nok 11 - concurrent raises serialize without lost users and duplicate raises retain timestamps\n  ---\n  duration_ms: 1.82146\n  type: 'test'\n  ...\n# Subtest: clear next removes oldest; clear all and empty clears are idempotent\nok 12 - clear next removes oldest; clear all and empty clears are idempotent\n  ---\n  duration_ms: 1.891513\n  type: 'test'\n  ...\n# Subtest: direct non-GM mutations and unknown targets cannot write queue\nok 13 - direct non-GM mutations and unknown targets cannot write queue\n  ---\n  duration_ms: 0.564784\n  type: 'test'\n  ...\n# Subtest: socket initialization is idempotent with four registered handlers\nok 14 - socket initialization is idempotent with four registered handlers\n  ---\n  duration_ms: 1.003546\n  type: 'test'\n  ...\n# Subtest: player may change only own hand and cannot choose timestamp\nok 15 - player may change only own hand and cannot choose timestamp\n  ---\n  duration_ms: 10.978964\n  type: 'test'\n  ...\n# Subtest: socket rejects player clear operations at privileged handler\nok 16 - socket rejects player clear operations at privileged handler\n  ---\n  duration_ms: 0.499213\n  type: 'test'\n  ...\n# Subtest: unknown sender, missing context and malformed payloads are rejected\nok 17 - unknown sender, missing context and malformed payloads are rejected\n  ---\n  duration_ms: 0.562807\n  type: 'test'\n  ...\n# Subtest: GM may manage another user and retain Party HUD timestamps\nok 18 - GM may manage another user and retain Party HUD timestamps\n  ---\n  duration_ms: 0.696758\n  type: 'test'\n  ...\n# Subtest: all clients route to the same GM; authority follows disconnect\nok 19 - all clients route to the same GM; authority follows disconnect\n  ---\n  duration_ms: 4.057056\n  type: 'test'\n  ...\n# Subtest: non-authority GM handler cannot create a second mutation chain\nok 20 - non-authority GM handler cannot create a second mutation chain\n  ---\n  duration_ms: 0.343082\n  type: 'test'\n  ...\n# Subtest: no connected GM returns false with a warning and no socket call\nok 21 - no connected GM returns false with a warning and no socket call\n  ---\n  duration_ms: 0.394383\n  type: 'test'\n  ...\n# Subtest: player-facing GM management helpers reject direct calls\nok 22 - player-facing GM management helpers reject direct calls\n  ---\n  duration_ms: 0.354325\n  type: 'test'\n  ...\n# Subtest: notification handler rejects player-originated alert broadcasts\nok 23 - notification handler rejects player-originated alert broadcasts\n  ---\n  duration_ms: 0.48796\n  type: 'test'\n  ...\n# Subtest: V14 sidebar registration preserves neighboring tabs and player visibility\nok 24 - V14 sidebar registration preserves neighboring tabs and player visibility\n  ---\n  duration_ms: 0.705801\n  type: 'test'\n  ...\n# Subtest: player sidebar context keeps authoritative order, avatar and offline status\nok 25 - player sidebar context keeps authoritative order, avatar and offline status\n  ---\n  duration_ms: 1.072733\n  type: 'test'\n  ...\n# Subtest: GM action callbacks cannot clear queue when invoked as player\nok 26 - GM action callbacks cannot clear queue when invoked as player\n  ---\n  duration_ms: 0.43291\n  type: 'test'\n  ...\n# Subtest: UI refresh re-prepares cached controls and refreshes sidebar and popout\nok 27 - UI refresh re-prepares cached controls and refreshes sidebar and popout\n  ---\n  duration_ms: 2.046376\n  type: 'test'\n  ...\n# Subtest: Party HUD inactive is a no-op; duplicate character assignments are skipped\nok 28 - Party HUD inactive is a no-op; duplicate character assignments are skipped\n  ---\n  duration_ms: 1.40237\n  type: 'test'\n  ...\n# Subtest: H keybinding consumes event synchronously; namespace and settings persist\nok 29 - H keybinding consumes event synchronously; namespace and settings persist\n  ---\n  duration_ms: 13.889247\n  type: 'test'\n  ...\n# Subtest: Party HUD, queue, template and original stylesheet body remain preserved\nok 30 - Party HUD, queue, template and original stylesheet body remain preserved\n  ---\n  duration_ms: 5.279331\n  type: 'test'\n  ...\n# Subtest: Within Chat omits the standalone tab and reuses the queue, GM actions and player projection\nok 31 - Within Chat omits the standalone tab and reuses the queue, GM actions and player projection\n  ---\n  duration_ms: 1.269833\n  type: 'test'\n  ...\n1..31\n# tests 31\n# suites 0\n# pass 31\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 167.719316\n",
+    "stderr": ""
+  },
+  "live_foundry_acceptance": "NOT TESTED",
+  "github_writes": "NONE",
+  "css_parse": "PASS: both stylesheets parsed; local browser rendering unavailable",
+  "source_tests": {
+    "result": "PASS",
+    "output": "TAP version 13\n# Subtest: either view runs alone; registering both in reverse order yields one ordered navigation\nok 1 - either view runs alone; registering both in reverse order yields one ordered navigation\n  ---\n  duration_ms: 6.960475\n  type: 'test'\n  ...\n# Subtest: three tabs keep separate lazy child views and retain ordinary chat nodes\nok 2 - three tabs keep separate lazy child views and retain ordinary chat nodes\n  ---\n  duration_ms: 9.935049\n  type: 'test'\n  ...\n# Subtest: hand count updates the inner tab and Chat icon without changing its native unread pip\nok 3 - hand count updates the inner tab and Chat icon without changing its native unread pip\n  ---\n  duration_ms: 2.7112\n  type: 'test'\n  ...\n# Subtest: hand badges update while hidden, without creating panels or rerendering a hidden queue\nok 4 - hand badges update while hidden, without creating panels or rerendering a hidden queue\n  ---\n  duration_ms: 7.591756\n  type: 'test'\n  ...\n# Subtest: visible queue refreshes coalesce, and leaving chat defers its pending work\nok 5 - visible queue refreshes coalesce, and leaving chat defers its pending work\n  ---\n  duration_ms: 2.288147\n  type: 'test'\n  ...\n# Subtest: keyboard navigation includes all visible views and permission revocation preserves Raised Hands\nok 6 - keyboard navigation includes all visible views and permission revocation preserves Raised Hands\n  ---\n  duration_ms: 2.419044\n  type: 'test'\n  ...\n# Subtest: dock, popout and foreign-document Chat keep independent views and current badges\nok 7 - dock, popout and foreign-document Chat keep independent views and current badges\n  ---\n  duration_ms: 1.693685\n  type: 'test'\n  ...\n# Subtest: independent helper copies elect one client host and register chat lifecycle hooks once\nok 8 - independent helper copies elect one client host and register chat lifecycle hooks once\n  ---\n  duration_ms: 9.669906\n  type: 'test'\n  ...\n# Subtest: a delayed failure in one view does not close a different selected view\nok 9 - a delayed failure in one view does not close a different selected view\n  ---\n  duration_ms: 2.225299\n  type: 'test'\n  ...\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player B (player-b)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player B (player-b)\n# [ZFT] \ud83e\uddf9 v14.0.0-dev.3 | Cleared next raised hand (player-b)\n# [ZFT] \ud83e\uddf9 v14.0.0-dev.3 | Cleared all raised hands\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Rejected authoritative queue mutation from non-GM client\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Cannot update raised hand; user missing was not found\n# [ZFT] \ud83d\udd0c v14.0.0-dev.3 | SocketLib handlers registered\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Lowered hand for Player A (player-a)\n# [ZFT] \u2705 v14.0.0-dev.3 | Raised hand for Player B (player-b)\n# [ZFT] \ud83e\uddf9 v14.0.0-dev.3 | Cleared next raised hand (player-b)\n# [ZFT] \u2705 v14.0.0-dev.3 | Native V14 Raised Hands sidebar tab registered\n# [ZFT] \u2705 v14.0.0-dev.3 | Native V14 Raised Hands sidebar tab registered\n# [ZFT] \ud83e\udd1d v14.0.0-dev.3 | Party HUD integration enabled (Party HUD test)\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Party HUD integration skipped Actor actor-a; multiple non-GM users share the same assigned character\n# [ZFT] \u26a0\ufe0f v14.0.0-dev.3 | Party HUD integration skipped Actor actor-a; multiple non-GM users share the same assigned character\n# [ZFT] \ud83d\ude80 v14.0.0-dev.3 | Initializing ZFT Raised Hands\n# [ZFT] \u2705 v14.0.0-dev.3 | Native V14 Raised Hands sidebar tab registered\n# [ZFT] \u2699\ufe0f v14.0.0-dev.3 | Settings, keybinding, and sidebar tab registered\n# Subtest: legacy queue timestamps, order and offline entries remain readable without writes\nok 10 - legacy queue timestamps, order and offline entries remain readable without writes\n  ---\n  duration_ms: 3.559782\n  type: 'test'\n  ...\n# Subtest: concurrent raises serialize without lost users and duplicate raises retain timestamps\nok 11 - concurrent raises serialize without lost users and duplicate raises retain timestamps\n  ---\n  duration_ms: 1.90688\n  type: 'test'\n  ...\n# Subtest: clear next removes oldest; clear all and empty clears are idempotent\nok 12 - clear next removes oldest; clear all and empty clears are idempotent\n  ---\n  duration_ms: 5.327375\n  type: 'test'\n  ...\n# Subtest: direct non-GM mutations and unknown targets cannot write queue\nok 13 - direct non-GM mutations and unknown targets cannot write queue\n  ---\n  duration_ms: 1.0813\n  type: 'test'\n  ...\n# Subtest: socket initialization is idempotent with four registered handlers\nok 14 - socket initialization is idempotent with four registered handlers\n  ---\n  duration_ms: 1.025672\n  type: 'test'\n  ...\n# Subtest: player may change only own hand and cannot choose timestamp\nok 15 - player may change only own hand and cannot choose timestamp\n  ---\n  duration_ms: 10.178173\n  type: 'test'\n  ...\n# Subtest: socket rejects player clear operations at privileged handler\nok 16 - socket rejects player clear operations at privileged handler\n  ---\n  duration_ms: 0.53743\n  type: 'test'\n  ...\n# Subtest: unknown sender, missing context and malformed payloads are rejected\nok 17 - unknown sender, missing context and malformed payloads are rejected\n  ---\n  duration_ms: 0.465901\n  type: 'test'\n  ...\n# Subtest: GM may manage another user and retain Party HUD timestamps\nok 18 - GM may manage another user and retain Party HUD timestamps\n  ---\n  duration_ms: 0.889689\n  type: 'test'\n  ...\n# Subtest: all clients route to the same GM; authority follows disconnect\nok 19 - all clients route to the same GM; authority follows disconnect\n  ---\n  duration_ms: 0.80202\n  type: 'test'\n  ...\n# Subtest: non-authority GM handler cannot create a second mutation chain\nok 20 - non-authority GM handler cannot create a second mutation chain\n  ---\n  duration_ms: 0.602483\n  type: 'test'\n  ...\n# Subtest: no connected GM returns false with a warning and no socket call\nok 21 - no connected GM returns false with a warning and no socket call\n  ---\n  duration_ms: 0.418568\n  type: 'test'\n  ...\n# Subtest: player-facing GM management helpers reject direct calls\nok 22 - player-facing GM management helpers reject direct calls\n  ---\n  duration_ms: 0.453884\n  type: 'test'\n  ...\n# Subtest: notification handler rejects player-originated alert broadcasts\nok 23 - notification handler rejects player-originated alert broadcasts\n  ---\n  duration_ms: 0.519912\n  type: 'test'\n  ...\n# Subtest: V14 sidebar registration preserves neighboring tabs and player visibility\nok 24 - V14 sidebar registration preserves neighboring tabs and player visibility\n  ---\n  duration_ms: 0.497948\n  type: 'test'\n  ...\n# Subtest: player sidebar context keeps authoritative order, avatar and offline status\nok 25 - player sidebar context keeps authoritative order, avatar and offline status\n  ---\n  duration_ms: 0.755441\n  type: 'test'\n  ...\n# Subtest: GM action callbacks cannot clear queue when invoked as player\nok 26 - GM action callbacks cannot clear queue when invoked as player\n  ---\n  duration_ms: 0.531296\n  type: 'test'\n  ...\n# Subtest: UI refresh re-prepares cached controls and refreshes sidebar and popout\nok 27 - UI refresh re-prepares cached controls and refreshes sidebar and popout\n  ---\n  duration_ms: 0.91349\n  type: 'test'\n  ...\n# Subtest: Party HUD inactive is a no-op; duplicate character assignments are skipped\nok 28 - Party HUD inactive is a no-op; duplicate character assignments are skipped\n  ---\n  duration_ms: 0.841172\n  type: 'test'\n  ...\n# Subtest: H keybinding consumes event synchronously; namespace and settings persist\nok 29 - H keybinding consumes event synchronously; namespace and settings persist\n  ---\n  duration_ms: 14.295985\n  type: 'test'\n  ...\n# Subtest: Party HUD, queue, template and original stylesheet body remain preserved\nok 30 - Party HUD, queue, template and original stylesheet body remain preserved\n  ---\n  duration_ms: 6.332133\n  type: 'test'\n  ...\n# Subtest: Within Chat omits the standalone tab and reuses the queue, GM actions and player projection\nok 31 - Within Chat omits the standalone tab and reuses the queue, GM actions and player projection\n  ---\n  duration_ms: 1.327744\n  type: 'test'\n  ...\n1..31\n# tests 31\n# suites 0\n# pass 31\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 207.393733\n"
+  },
+  "preserved_dev1_files": 5,
+  "native_handlebars_render": "NOT TESTED: no local Foundry runtime or Handlebars parser; unchanged template hash verified",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size_bytes": 320,
+      "sha256": "6a79fdcc0593e0fc0fcdeb2881275823809e716b181c22d430bb8a355961ef03",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 11293,
+      "sha256": "f1428a9ed2704c2b7202505f13c1c7d1a816a039ec64a0c49bd57615b7221072",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "assets/sounds/raised-hand.wav",
+      "size_bytes": 63548,
+      "sha256": "9328dada6b1d65b7977ccc030d753bc13fc8a7c5ab7d65386d0eaf48d9eaff54",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "docs/DEVELOPMENT-HANDOFF.md",
+      "size_bytes": 6236,
+      "sha256": "6f0fa5407d41a148781c90d5fdbf961ab9bc0c6dcac076175d95b3e5b29245c8",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "docs/PROVENANCE.json",
+      "size_bytes": 1339,
+      "sha256": "151784cc668b92591ef814036b2cc6f85b9d8de47fbd012f2d35aeb6e2167de3",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "docs/V14-AUDIT.md",
+      "size_bytes": 9152,
+      "sha256": "ba75a9b97f2648ed3e70e7893692b87fac377ddc6afaa5c9beb9033e097769cd",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "docs/V14-TESTING.md",
+      "size_bytes": 9355,
+      "sha256": "f66554be1fd86f4147974f5725ac28c2c5ce175f3bbefc0a7ce699cba0334158",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "docs/validation/14.0.0-dev.1.build-report.json",
+      "size_bytes": 13998,
+      "sha256": "f52424e56ee21f1254adc61e302bef7b933e65b966ce395e661fbde5971d5b34",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "docs/validation/2026-12-02-owner-smoke-test.md",
+      "size_bytes": 2158,
+      "sha256": "5b88fbea018d8a06fbbe5e1ab1a4f67630c27831a365cd85f8d6c25a049668e3",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "lang/en.json",
+      "size_bytes": 2179,
+      "sha256": "4b562da2592058592a490a27a421dfbf265d3444b12bf00aafbe1402bd2ae30d",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "module.json",
+      "size_bytes": 1016,
+      "sha256": "1c7423fe2821aa88971401f13ffab0129be7070294dc5f833ba0c4f1fe355c70",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "reference/v13-1.4.3/LICENSE",
+      "size_bytes": 320,
+      "sha256": "6a79fdcc0593e0fc0fcdeb2881275823809e716b181c22d430bb8a355961ef03",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/README.md",
+      "size_bytes": 6483,
+      "sha256": "3681cc44f38cb0692ccdb8a9b063fc622f6c6c1f7b4a45eff0168f07d5237548",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/assets/sounds/raised-hand.wav",
+      "size_bytes": 63548,
+      "sha256": "9328dada6b1d65b7977ccc030d753bc13fc8a7c5ab7d65386d0eaf48d9eaff54",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/lang/en.json",
+      "size_bytes": 1479,
+      "sha256": "b3240eaf7608296a2e62d538806f9553fbac3df3a0cb4c63217cc5e854e66c42",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/module.json",
+      "size_bytes": 964,
+      "sha256": "a8739ba6cde4c3b57a3ac139ea1c295af8052eb3dd247e196a5dcb58825ef948",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/scripts/constants.mjs",
+      "size_bytes": 483,
+      "sha256": "f1cf35010e3a75e3fb8291d8841b9e61b9d8520bf2673446f898f1e10352fb76",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/scripts/party-hud.mjs",
+      "size_bytes": 8071,
+      "sha256": "9e7b14c017b5e07b1688c465260ecb2d7b92fc85f40e319d75db1a59b69fe7e1",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/scripts/queue.mjs",
+      "size_bytes": 3469,
+      "sha256": "6a8efabbe84bf8998e5b1815e372180b3fff8f879d122d1bda858af14db0543d",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/scripts/socket.mjs",
+      "size_bytes": 3438,
+      "sha256": "1fda8c56f39572f317e94b63fdafaea9cde32ba0d5e77d0326a3a457fa0d6740",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/scripts/ui.mjs",
+      "size_bytes": 8170,
+      "sha256": "f4ad5c640a9b43aa48e94f932ebee0829ed57ca1695a819584ebb6cc7fbcc340",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/scripts/zft-raised-hands.mjs",
+      "size_bytes": 3316,
+      "sha256": "3f8147cfdf803e4919ec3673a165c13350033fa1e507d8cb14cdf30fbe945783",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/styles/zft-raised-hands.css",
+      "size_bytes": 5069,
+      "sha256": "de0c3c6f6094ec57a4ed25ca553c13cdf7f68e34f1c75fef125174f11297ab28",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-1.4.3/templates/sidebar.hbs",
+      "size_bytes": 1971,
+      "sha256": "dc113e6c523eae085f9eb5dbcc2b0d7dcba9f47e4f4227f4d93c430b9ee9c2e1",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "reference/v13-provenance.json",
+      "size_bytes": 2437,
+      "sha256": "18c8b62e71d66df29960f65e29c28ef0473bfc08fe8ba889b3e77c1fce9056bd",
+      "disposition": "PROTECTED-REFERENCE"
+    },
+    {
+      "path": "scripts/chat-tabs.mjs",
+      "size_bytes": 11264,
+      "sha256": "eb636f76786ad690a753d176be8bade0d0df05ff65d79f8750c074a1713d2374",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "scripts/constants.mjs",
+      "size_bytes": 490,
+      "sha256": "2e8c2e3e30456517c0986585d0265e8933a99d07d269fd018a3fbdf2e8aaaccd",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "scripts/party-hud.mjs",
+      "size_bytes": 8071,
+      "sha256": "9e7b14c017b5e07b1688c465260ecb2d7b92fc85f40e319d75db1a59b69fe7e1",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "scripts/queue.mjs",
+      "size_bytes": 3469,
+      "sha256": "6a8efabbe84bf8998e5b1815e372180b3fff8f879d122d1bda858af14db0543d",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "scripts/socket.mjs",
+      "size_bytes": 4971,
+      "sha256": "00d66663ec9e533ed882fdcac62bf3d0448fcb176798edf318211b2e532db85c",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "scripts/ui.mjs",
+      "size_bytes": 10338,
+      "sha256": "78cb3bc5af3fbcd2d71bb078ff8e300274821b5c0cbc91764b74bd114f927420",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "scripts/zft-raised-hands.mjs",
+      "size_bytes": 3400,
+      "sha256": "1a76a0a68685c87ea80784e2de1897dfd97086535c6e2a04232d788ec5761705",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "styles/chat-tabs.css",
+      "size_bytes": 2138,
+      "sha256": "bf0d9d396be94236681badb181c009626cb872ecc0a1be338a74195c467cb93d",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "styles/zft-raised-hands.css",
+      "size_bytes": 5102,
+      "sha256": "3aa951cabb25d60774d6c4e26b2d95a86816fe4c9e747cfd689c8788cf579d23",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "templates/sidebar.hbs",
+      "size_bytes": 1971,
+      "sha256": "dc113e6c523eae085f9eb5dbcc2b0d7dcba9f47e4f4227f4d93c430b9ee9c2e1",
+      "disposition": "RUNTIME-REQUIRED"
+    },
+    {
+      "path": "test/chat-tabs.test.mjs",
+      "size_bytes": 9775,
+      "sha256": "fa7bf40fbbd68127cb7691613d3afbddbdc81be0dbd1d493bf3e091102c28948",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "test/placement-dom.mjs",
+      "size_bytes": 3527,
+      "sha256": "cc04b3c0b4cbe0b491fd22de73f6d913c48b901cfa87e09084ab3d0c6f28d153",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "test/raised-hands.test.mjs",
+      "size_bytes": 14399,
+      "sha256": "c45e646fe86ba7359f33fd24bd8cf6ef659f2ecf682bd9bf5ebfb6e69521fd8c",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/build.py",
+      "size_bytes": 8562,
+      "sha256": "7db67b427f8e2404db50c00a06d2ebab319df9aecf4d678a3ce7e22f0506a2b0",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/LICENSE.tinycss2",
+      "size_bytes": 1534,
+      "sha256": "6b94acee20ec9f2709333134f3ba70322535fb420af0ce8c1455d9cbe297f1d5",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/LICENSE.webencodings",
+      "size_bytes": 1490,
+      "sha256": "f23bae6ada76095610a77137fb92aec7342723900211c5826d54b4c57907ca56",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/README.md",
+      "size_bytes": 324,
+      "sha256": "21798da92f61d443e1f9b2b33a8079f9f0dd6e5112e57b6f6eeace704000835f",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/tinycss2/__init__.py",
+      "size_bytes": 163,
+      "sha256": "3965f83045eaf9fdcb3816922750511a503262a81b6ba27b2b5c82b37e5b8cdf",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/tinycss2/ast.py",
+      "size_bytes": 23462,
+      "sha256": "867aa546d0c4d7534e8f60b991d6ec79d5c4e2c296a134ead1807ed033b0c1dd",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/tinycss2/parser.py",
+      "size_bytes": 19071,
+      "sha256": "de093241879145cacd0497c131b8bb9d50c5b7c228379fd95977301bd18f72cc",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/tinycss2/serializer.py",
+      "size_bytes": 4197,
+      "sha256": "df52307d92833e0f3ed514d1f72e3ce7cd0716dccd565c4c988421a0f36f3538",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/tinycss2/tokenizer.py",
+      "size_bytes": 15293,
+      "sha256": "7e48e0d71adcc0e5c04c21f87dbc1668840dd2c99dd95d9706421b46112bddcc",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/webencodings/__init__.py",
+      "size_bytes": 10579,
+      "sha256": "a8e04922e3f2ff8072607e96fdb360245faa610d83a14f9d2ac0eee724560978",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/webencodings/labels.py",
+      "size_bytes": 8979,
+      "sha256": "e003bf2b14dd76a1adacbf67b3b9003e36f409c37ac6c088c5b2b7ec763daf71",
+      "disposition": "SOURCE-ONLY"
+    },
+    {
+      "path": "tools/vendor/webencodings/x_user_defined.py",
+      "size_bytes": 4307,
+      "sha256": "c8ea9649d9a9cad19f52087f67a258803361a1cf81007cb279e4f5e45af8dad3",
+      "disposition": "SOURCE-ONLY"
+    }
+  ]
+}

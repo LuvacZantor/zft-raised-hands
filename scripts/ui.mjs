@@ -1,3 +1,4 @@
+import { chatPanel, getChatTabs } from "./chat-tabs.mjs";
 import { MODULE_ID, MODULE_VERSION } from "./constants.mjs";
 import { getQueueEntries, isUserRaised } from "./queue.mjs";
 import {
@@ -111,7 +112,35 @@ export class RaisedHandsSidebarTab extends HandlebarsApplicationMixin(AbstractSi
   }
 }
 
+let chatTabs = null;
+
+export function registerDisplayLocation() {
+  game.settings.register(MODULE_ID, "displayLocation", {
+    name: "ZFT_RAISED_HANDS.Settings.DisplayLocation.Name",
+    hint: "ZFT_RAISED_HANDS.Settings.DisplayLocation.Hint",
+    scope: "client", config: true, type: String, default: "sidebar",
+    choices: { sidebar: "ZFT_RAISED_HANDS.Settings.DisplayLocation.Sidebar", chat: "ZFT_RAISED_HANDS.Settings.DisplayLocation.Chat" },
+    requiresReload: true
+  });
+}
+
+export class ChatRaisedHandsPanel extends chatPanel(RaisedHandsSidebarTab) {
+  static DEFAULT_OPTIONS = { window: { frame: false } };
+}
+
+export function registerChatPlacement() {
+  if (game.settings.get(MODULE_ID, "displayLocation") !== "chat") return null;
+  chatTabs = getChatTabs().register({
+    id: "hands", order: 20, label: "ZFT_RAISED_HANDS.QueueTitle", canView: () => true,
+    create: options => new ChatRaisedHandsPanel(options),
+    count: () => getQueueEntries().length,
+    countLabel: count => game.i18n.format("ZFT_RAISED_HANDS.WaitingBadge", { count })
+  }).start();
+  return chatTabs;
+}
+
 export function registerSidebarTab() {
+  if (game.settings.get(MODULE_ID, "displayLocation") === "chat") return false;
   CONFIG.ui[SIDEBAR_TAB_NAME] = RaisedHandsSidebarTab;
 
   const tabs = Sidebar?.TABS;
@@ -187,6 +216,7 @@ export function refreshLocalUi() {
   syncPlayerListIndicators();
 
   updateSidebarBadge();
+  chatTabs?.refresh("hands");
   const tab = ui[SIDEBAR_TAB_NAME];
   for (const view of new Set([tab, tab?.popout])) {
     if (view?.rendered) {
@@ -225,6 +255,10 @@ export function initializeSidebarUi() {
 export async function openGmQueue() {
 
   try {
+    if (game.settings.get(MODULE_ID, "displayLocation") === "chat") {
+      await (chatTabs ?? registerChatPlacement()).open("hands");
+      return;
+    }
     ui.sidebar?.expand?.();
 
     const tab = ui[SIDEBAR_TAB_NAME];

@@ -40,3 +40,22 @@ Failure indicators: missing/duplicated tab or tool, player clear controls, any u
 Run `node --test test/raised-hands.test.mjs` from the source directory. Run `python3 tools/build.py --output /absolute/output/directory` with Python 3.10+ and Node 24+. Output must be outside the module tree. The recipe includes every source, test, documentation and protected-reference file; it uses deterministic ZIP metadata and verifies hashes/tests again from a clean extraction. Native Foundry template rendering and installed-module behavior remain live checks.
 
 The unchanged queue schema is `{ "entries": [{ "userId": "...", "raisedAt": 123 }] }`. No settings/flag migration, reseeding, compendium edit or world conversion is included. To abandon this V14 test, disable Raised Hands in the V14 test world or restore that server's previously compatible build. Do not install historical V13 1.4.3 into V14 as a rollback. The original V13 source under `reference/v13-1.4.3/` is a preserved reference, not an active second module. V13 production remains at its accepted version. Restore a V14 world backup only if the owner intentionally wants to undo test queue changes.
+
+## Dev.2 independent Chat placement (NOT TESTED live)
+
+Use the independent Core 14.371 / D&D5e 6.1.1 lab and separate GM/player clients with SocketLib and ZFT Tools enabled. Install Raised Hands dev.2 and Combat Log dev.4, restart only V14, and reload clients.
+
+1. Default Sidebar Tab: old icon and queue/count behavior remain. Change Raised Hands Display Location to Within Chat and reload. Expected: its standalone icon disappears and Raised Hands appears beside Chat. Combat Log retains its own placement choice.
+2. Test both modules in each of the four placement combinations and each module enabled alone. Both embedded gives exactly one Chat / Combat Log / Raised Hands row. Switching must preserve messages/input and queue/history.
+3. Raise/lower a player's hand using H and ZFT Tools. Verify queue order, avatars, elapsed/offline status, alert sound and both hand-count badges. Select another sidebar: main Chat icon still shows waiting count. Generate a normal Chat unread indicator: neither badge replaces the other. Clear Next/User/All as GM and confirm counts disappear at zero.
+4. Player sees the same queue read-only and cannot execute GM clears. Revoking Combat Log Player View must leave Raised Hands available. Check persisted queue after reload and active-GM handoff. Existing Party HUD bidirectional integration remains an acceptance case when installed.
+5. Check narrow sidebar, keyboard arrows/Home/End, native chat clearing/pruning with Midi, Chat redraw, popout and native detached window, close during rendering and repeated switches. No duplicate rows, orphan children, hidden view render loop or normal Chat action triggered from queue controls.
+6. Return to Sidebar Tab and reload: original icon/count returns, embedded tab disappears, queue remains. Owner can enforce each normal client setting through BBMM; BBMM locking is not claimed verified by the build.
+
+Expected startup version 14.0.0-dev.2. On unclickable tabs inspect computed pointer-events on .zft-chat-nav and .zft-chat-panel: expected auto. Report exact versions, role, action and console error. Temporary CSS success on Combat Log dev.3 does not certify these packaged builds. Retain dev.1 as rollback.
+
+## Current horizontal-row regression: 14.0.0-dev.3
+
+Previous candidate: FAIL, owner screenshot shows three buttons stacked at the far right. Install this candidate and paired Combat Log 14.0.0-dev.5 and refresh browser clients. Expect a single row spanning the Chat panel: Chat | Combat Log | Raised Hands. Buttons use equal-width cells, with no right-side stack, clipping or message overlap. Use the existing Display Location choices. Verify all three clicks, keyboard navigation, badges and return to native Chat input; check a narrow sidebar and popout. All layout cases remain NOT TESTED in the actual Foundry browser until the owner confirms them.
+
+The local DOM fixture checks an explicit tablist that does not match native nav tag selectors; it does not calculate CSS layout. Shared CSS is parsed, and its import through each existing module stylesheet is validated.

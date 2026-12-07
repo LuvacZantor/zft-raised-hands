@@ -7,10 +7,33 @@ import pathlib
 import re
 import subprocess
 import tempfile
+import sys
+import ast
 import wave
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).parent / 'vendor'))
+from tinycss2 import parse_stylesheet, parse_declaration_list, parse_rule_list
+
+def css_check(path):
+    def tokens(items):
+        for item in items or []:
+            assert item.type != 'error', item
+            tokens(getattr(item, 'content', None)); tokens(getattr(item, 'arguments', None))
+    def rules(items):
+        for item in items:
+            assert item.type != 'error', item
+            tokens(getattr(item, 'prelude', None))
+            if item.type == 'qualified-rule':
+                for declaration in parse_declaration_list(item.content, skip_comments=True, skip_whitespace=True):
+                    assert declaration.type != 'error', declaration
+                    tokens(getattr(declaration, 'value', None))
+            elif item.type == 'at-rule' and item.content is not None:
+                rules(parse_rule_list(item.content, skip_comments=True, skip_whitespace=True))
+    rules(parse_stylesheet(path.read_text(), skip_comments=True, skip_whitespace=True))
+
 
 
 def sha(path):
@@ -29,12 +52,22 @@ def main():
     provenance = json.loads((ROOT / "reference/v13-provenance.json").read_text())
     for item in provenance["files"]:
         assert sha(ROOT / "reference/v13-1.4.3" / item["path"]) == item["sha256"], item["path"]
+    current = json.loads((ROOT / 'docs/PROVENANCE.json').read_text())
+    for item in current['preserved_dev1_files']:
+        assert sha(ROOT / item['path']) == item['sha256'], item['path']
+    assert sha(ROOT / 'scripts/chat-tabs.mjs') == current['shared_chat_host_sha256']
+    assert sha(ROOT / 'styles/chat-tabs.css') == current['shared_chat_styles_sha256']
+    for stylesheet in [*manifest['styles'], 'styles/chat-tabs.css']: css_check(ROOT / stylesheet)
+    assert (ROOT / 'styles/zft-raised-hands.css').read_text().removeprefix('@import url("./chat-tabs.css");\n\n') == (ROOT / 'reference/v13-1.4.3/styles/zft-raised-hands.css').read_text()
+    source_tests = subprocess.run(['node', '--test', '--test-reporter=tap', *[str(p.relative_to(ROOT)) for p in sorted((ROOT / 'test').glob('*.test.mjs'))]], cwd=ROOT, capture_output=True, text=True)
+    assert source_tests.returncode == 0, source_tests.stdout + source_tests.stderr
     files = sorted(p for p in ROOT.rglob("*") if p.is_file() and not any(x in {".git", "__pycache__"} for x in p.parts))
     assert not any(p.is_symlink() for p in files)
     assert f'"{version}"' in (ROOT / "scripts/constants.mjs").read_text()
     assert manifest["compatibility"] == {"minimum": "14.371", "maximum": "14"}
     js_count = json_count = imports = 0
     for path in files:
+        if path.suffix == ".py": ast.parse(path.read_text())
         if path.suffix == ".json":
             json.loads(path.read_text())
             json_count += 1
@@ -79,18 +112,20 @@ def main():
         extracted = pathlib.Path(temporary) / identity
         for item in file_records:
             assert sha(extracted / item["path"]) == item["sha256"], item["path"]
-        tests = subprocess.run(["node", "--test", "--test-reporter=tap", "test/raised-hands.test.mjs"], cwd=extracted, capture_output=True, text=True)
+        tests = subprocess.run(["node", "--test", "--test-reporter=tap", *[str(p.relative_to(extracted)) for p in sorted((extracted / "test").glob("*.test.mjs"))]], cwd=extracted, capture_output=True, text=True)
         assert tests.returncode == 0, tests.stdout + tests.stderr
     report = {
         "module_id": identity, "version": version, "channel": "manual-extraction",
-        "repository": provenance["repository"], "base_branches": provenance["branches"], "base_commit": provenance["commit"],
-        "source_state": "local uncommitted V14 conversion; not reproducible from remote base commit alone",
-        "target": {"foundry": "14.371", "system": "dnd5e 6.1.1 (system agnostic)", "socketlib": "1.1.4", "zft_tools": "V14-compatible build pending from parallel owner chat"},
+        "repository": provenance["repository"], "base_branch": current["base_branch"], "base_commit": current["base_commit"],
+        "source_state": "local dev.2 placement candidate; not reproducible from remote base commit alone",
+        "target": {"foundry": "14.371", "system": "dnd5e 6.1.1 (system agnostic)", "socketlib": "1.1.4", "zft_tools": "V14-compatible build"},
         "archive": archive.name, "archive_sha256": sha(archive), "size_bytes": archive.stat().st_size,
         "file_count": len(files), "js_syntax_checks": js_count, "json_checks": json_count, "relative_import_checks": imports,
         "protected_reference_files": len(provenance["files"]), "tests": {"result": "PASS", "environment": subprocess.check_output(["node", "--version"], text=True).strip(), "output": tests.stdout, "stderr": tests.stderr},
         "live_foundry_acceptance": "NOT TESTED", "github_writes": "NONE",
-        "css_parse": "NOT RUN: local browser binary unavailable; unchanged stylesheet hash verified",
+        "css_parse": "PASS: both stylesheets parsed; local browser rendering unavailable",
+        "source_tests": {"result": "PASS", "output": source_tests.stdout},
+        "preserved_dev1_files": len(current["preserved_dev1_files"]),
         "native_handlebars_render": "NOT TESTED: no local Foundry runtime or Handlebars parser; unchanged template hash verified",
         "files": file_records
     }

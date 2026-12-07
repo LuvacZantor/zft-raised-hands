@@ -1,5 +1,5 @@
 export const MODULE_ID = "zft-raised-hands";
-export const MODULE_VERSION = "14.0.0-dev.1";
+export const MODULE_VERSION = "14.0.0-dev.3";
 export const QUEUE_SETTING = "queue";
 export const ALERT_ENABLED_SETTING = "alertSoundEnabled";
 export const ALERT_PATH_SETTING = "alertSoundPath";
