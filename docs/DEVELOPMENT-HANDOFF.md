@@ -1,3 +1,19 @@
+# Raised Hands current development handoff
+
+Checkpoint: 2026-12-09 (America/New_York). Delivered and committed runtime remains `14.0.0-dev.3`, last source-changing commit `782ddfac94c34ec16eec228f5809f7e171d61c55` on `develop-v14`. This continuation changes documentation only. Keep the original December 2 smoke acceptance and December 7 source/extracted local passes; broader live acceptance remains incomplete.
+
+## Queued owner finding: embedded queue width
+
+The owner screenshot and report show the empty Raised Hands pane narrow and aligned to the right, with width increasing when player names appear. It should fill the available content pane. Inspection found no explicit fixed pixel width in the queue's own stylesheet; the outer embedded app and inner body lack explicit width/min-width constraints, so content sizing is a working explanation, not a proved third-party CSS cause.
+
+Next build scope: stretch the embedded app and `.zft-rh-body` to the available pane width using scoped sizing/alignment. Header, summary, queue and GM footer should fill it whether empty or populated. Keep long names bounded and preserve the existing name truncation, queue order, timers, permissions, alerts, hand badges, actions, state and native Chat width. Validate empty, short, long and multiple names, narrow/wide resizing, Sidebar/Within Chat and popouts. The four-view Chat row must remain horizontal and its hand count visible.
+
+Status: QUEUED, NOT CODED, NOT BUILT. No source, stylesheet, template, manifest, version, dependency or queue data changes are part of this checkpoint. Resume with the next dev build only when requested. This documentation checkpoint does not authorize further remote writes or deployment.
+
+## Historical build-time handoff retained below
+
+The following describes the delivery before its December 7 source checkpoint. Its local-only remote-state statements and old next-version suggestions are historical; the current continuation above supersedes them.
+
 # Raised Hands dev.2 development handoff
 
 Current local candidate: 14.0.0-dev.3. GitHub develop-v14 base b2c05051e95be7d2af6a901a23b1c20efe17ee77, previous installed candidate 14.0.0-dev.1 initially owner-tested on December 2. This build has no GitHub write, release, deployment, world copy or data migration. Target Core 14.371; system agnostic, migration lab D&D5e 6.1.1. Retains SocketLib minimum 1.1.4 and ZFT Tools requirements; Party HUD optional.

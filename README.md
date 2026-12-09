@@ -1,5 +1,7 @@
 # ZFT Raised Hands
 
+December 9 continuation: delivered version remains `14.0.0-dev.3`; the embedded queue full-width correction is queued and unbuilt. See the [current handoff](docs/DEVELOPMENT-HANDOFF.md).
+
 Development checkpoint: `develop-v14`, candidate `14.0.0-dev.3`. Start with [the December 7 checkpoint](docs/validation/checkpoint-2026-12-07.md) for source provenance, evidence and remaining live checks. Earlier build-time GitHub statements below describe the saved artifact before this checkpoint.
 
 Current local candidate: 14.0.0-dev.3, Foundry 14.371. Adds independent client Display Location (Sidebar Tab or Within Chat; default Sidebar Tab, reload required). This normal client setting can be managed by the owner with BBMM. The current package is locally validated; live placement acceptance is pending.
